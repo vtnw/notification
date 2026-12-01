@@ -16,14 +16,13 @@
             if (!!input) {
                 Notification.requestPermission().then(result => {
                     if (result === "granted") {
-                        navigator.serviceWorker.ready.then(registration => {                    
-                            registration.showNotification("Vibration Sample", {
-                              body: input,
-                              actions: [
-                                  { action: "reply", title: "Reply" },
-                                  { action: "dismiss", title: "Dismiss" },
-                              ]
-                            });
+                        new Notification(input, {
+                          body: input,
+                          actions: [
+                              { action: "reply", title: "Reply" },
+                              { action: "verify", title: "Verify" },
+                              { action: "dismiss", title: "Dismiss" },
+                          ]
                         });
                     }
                 });
