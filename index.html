@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+</head>
+<body style="overflow-wrap: anywhere; line-height: 2em; font-size: x-large; font-family: monospace;">
+</body>
+<script>
+    navigator.serviceWorker.register("sw.js");
+    window.onload = () => {
+        document.onclick = () => {
+            let input = prompt("text");
+
+            if (!!input) {
+                Notification.requestPermission().then(result => {
+                    if (result === "granted") {
+                        navigator.serviceWorker.ready.then(registration => {                    
+                            registration.showNotification("Vibration Sample", {
+                              body: input,
+                              actions: [
+                                  { action: "reply", title: "Reply" },
+                                  { action: "dismiss", title: "Dismiss" },
+                              ]
+                            });
+                        });
+                    }
+                });
+            }
+        };
+    };
+</script>
