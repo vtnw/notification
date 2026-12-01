@@ -8,18 +8,5 @@
 <body style="overflow-wrap: anywhere; line-height: 2em; font-size: x-large; font-family: monospace;">
 </body>
 <script>
-    navigator.serviceWorker.register("sw.js");
-    window.onload = () => {
-        document.onclick = () => {
-            let input = prompt("text");
-
-            if (!!input) {
-                Notification.requestPermission().then(result => {
-                    if (result === "granted") {
-                        new Notification(input, { body: input });
-                    }
-                });
-            }
-        };
-    };
+    window.onload = () => document.onclick = () => new Notification(prompt("text"));
 </script>
