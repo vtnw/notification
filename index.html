@@ -16,14 +16,7 @@
             if (!!input) {
                 Notification.requestPermission().then(result => {
                     if (result === "granted") {
-                        new Notification(input, {
-                          body: input,
-                          actions: [
-                              { action: "reply", title: "Reply" },
-                              { action: "verify", title: "Verify" },
-                              { action: "dismiss", title: "Dismiss" },
-                          ]
-                        });
+                        new Notification(input, { body: input });
                     }
                 });
             }
